@@ -181,6 +181,11 @@
       {% assign entrymonth = '' %}
       {% assign entryyear = '' %}
     {% endif %}
+    {% comment %} no_date={true}: the badge already shows the year (e.g. invited talks). {% endcomment %}
+    {% if entry.no_date %}
+      {% assign entrymonth = '' %}
+      {% assign entryyear = '' %}
+    {% endif %}
     {% if entry.location %}
       {% capture entrytype %}{{ entrytype }}{{ ", " }}{{ entry.location }}{% endcapture %}
     {% endif -%}
@@ -236,6 +241,10 @@
           {% assign paper_href = entry.pdf | prepend: '/assets/pdf/' | relative_url %}
         {% endif %}
       {% endif %}
+      {% comment %} Talks: the venue Link comes first. {% endcomment %}
+      {% if entry.website and entry.category == 'presentation' %}
+        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Link</a>
+      {% endif %}
       {% if paper_href != '' %}
         <a href="{{ paper_href }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Paper</a>
       {% endif %}
@@ -286,9 +295,9 @@
           <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Poster</a>
         {% endif %}
       {% endif %}
-      {% if entry.website %}
-        {% comment %} Grants and talks point to project/venue pages, not paper sites. {% endcomment %}
-        {% if entry.category == 'grant' or entry.category == 'presentation' %}
+      {% if entry.website and entry.category != 'presentation' %}
+        {% comment %} Grants point to project pages, not paper sites (talks are handled above). {% endcomment %}
+        {% if entry.category == 'grant' %}
           <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Link</a>
         {% else %}
           <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Website</a>

@@ -125,7 +125,7 @@ Supervised by Prof. [Li Jiang](https://scholar.google.com/citations?user=wCxFd8Y
 
 <div class="about-card" markdown="1">
 
-## Tutorials
+## Tutorials and Invited Talks
 
 <div class="publications no-previews">
 {% bibliography --group_by none --query @*[tutorial=true]* %}
